@@ -1,0 +1,35 @@
+services:
+  db:
+    image: postgres:16-alpine
+    container_name: venture-db
+    restart: unless-stopped
+    environment:
+      POSTGRES_DB: venture_budget
+      POSTGRES_USER: venture_user
+      POSTGRES_PASSWORD: venture_password
+    volumes:
+      - pg_data:/var/lib/postgresql/data
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U venture_user -d venture_budget"]
+      interval: 5s
+      timeout: 5s
+      retries: 10
+
+  app:
+    build: .
+    container_name: venture-api
+    restart: unless-stopped
+    depends_on:
+      db:
+        condition: service_healthy
+    environment:
+      PORT: 5000
+      DB_DIALECT: postgres
+      DATABASE_URL: postgres://venture_user:venture_password@db:5432/venture_budget
+      DB_SYNC_ALTER: "false"
+      DB_SSL: "false"
+    ports:
+      - "5000:5000"
+
+volumes:
+  pg_data:

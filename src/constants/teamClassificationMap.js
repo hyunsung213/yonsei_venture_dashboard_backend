@@ -1,0 +1,14 @@
+const { TEAM_TYPES } = require("./enums");
+
+const TEAM_CLASSIFICATION_TO_TYPE = Object.freeze({
+  "혁신형": TEAM_TYPES.WAVE_INNOVATION,
+  Series: TEAM_TYPES.WAVE_SERIES,
+  "일반형 1부": TEAM_TYPES.WAVE_LAB_1,
+  "일반형 2부": TEAM_TYPES.WAVE_LAB_2,
+  "LOCAL 실전창업형": TEAM_TYPES.WAVE_LOCAL_PRACTICAL,
+  "LOCAL 창업체험형": TEAM_TYPES.WAVE_LOCAL_EXPERIENCE,
+});
+
+module.exports = {
+  TEAM_CLASSIFICATION_TO_TYPE,
+};
